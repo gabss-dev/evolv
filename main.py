@@ -1,12 +1,6 @@
-import json
-opcao = ""
-materias = []
-try:
-    with open("materias.json", "r", encoding="utf-8") as arquivo:
-        materias = json.load(arquivo)
-except FileNotFoundError:
-    materias = []
+from estudos import cadastrar_materia, listar_materias, remover_materia, cadastrar_tarefa, listar_tarefas, concluir_tarefa, remover_tarefa, editar_tarefa, estatisticas
 
+opcao = ""
 while opcao != "0":
     print("""
     EVOLV
@@ -30,42 +24,34 @@ while opcao != "0":
         1 - Cadastrar matéria
         2 - Listar matérias
         3 - Remover matéria
+        4 - Cadastrar tarefa
+        5 - Listar tarefas
+        6 - Concluir tarefa
+        7 - Remover tarefa
+        8 - Editar tarefa
+        9 - Estatísticas
         0 - Voltar
         """)
             submenu = input("Escolha uma opção: ")
-
             if submenu == "1":
-                materia = input("Qual matéria deseja cadastrar? ")
-
-                if materia == "":
-                    print("Digite um nome válido!")
-
-                elif materia in materias:
-                    print("Matéria já cadastrada!")
-
-                else:
-                    materias.append(materia)
-                    with open("materias.json", "w", encoding="utf-8") as arquivo:
-                        json.dump(materias, arquivo, ensure_ascii=False, indent=4)
-                    print("Matéria cadastrada com sucesso.")
-                
+                cadastrar_materia()
             elif submenu == "2":
-                if len(materias) == 0:
-                    print("Nenhuma matéria foi cadastrada.")
-                else:
-                    for materia in materias:
-                        print(materia)
-
+                listar_materias()
             elif submenu == "3":
-                materia = input("Qual matéria deseja remover? ")
-                if materia in materias:
-                    print("Matéria removida com sucesso!")
-                    materias.remove(materia)
-                    with open("materias.json", "w", encoding="utf-8") as arquivo:
-                        json.dump(materias, arquivo, ensure_ascii=False, indent=4)
-                else:
-                    print("Matéria não encontrada.")
-
+                remover_materia()
+            elif submenu == "4":
+                cadastrar_tarefa()
+            elif submenu == "5":
+                listar_tarefas()
+            elif submenu == "6":
+                concluir_tarefa()
+            elif submenu == "7":
+                remover_tarefa()
+            elif submenu == "8":
+                editar_tarefa()
+            elif submenu == "9":
+                estatisticas()
+                
     elif opcao == "2":
         print("Você selecionou Projetos")
 
@@ -74,6 +60,5 @@ while opcao != "0":
 
     elif opcao == "0":
         print("Você saiu do programa.")
-
     else:
         print("Opção inválida!")
