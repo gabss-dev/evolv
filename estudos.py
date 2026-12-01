@@ -42,6 +42,10 @@ def listar_materias():
 def remover_materia():
     materia = input("Qual matéria deseja remover? ")
     if materia in materias:
+        for tarefa in tarefas:
+            if tarefa["materia"] == materia:
+                print("Não é possível remover uma matéria que possui tarefas cadastradas.")
+                return
         materias.remove(materia)
         salvar_materias()
         print("Matéria removida com sucesso.")
