@@ -42,6 +42,11 @@ def listar_registros():
 
 def buscar_registros():
     data = input("Digite a data (DD/MM/AAAA): ")
+    try:
+        datetime.strptime(data, "%d/%m/%Y")
+    except ValueError:
+        print("Data inválida! Utilize o formato DD/MM/AAAA.")
+        return
     encontrado = False
     for registro in registros:
         if registro["data"].startswith(data):
@@ -96,5 +101,5 @@ def remover_registro():
     registros.pop(numero - 1)
     salvar_diario()
     print("Registro removido com sucesso!")
-    
+
 registros = carregar_diario()

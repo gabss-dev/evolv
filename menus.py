@@ -23,6 +23,8 @@ def menu_materias():
             listar_materias()
         elif opcao == "3":
             remover_materia()
+        elif opcao != "0":
+            print("Opção inválida!")
 
 def menu_tarefas():
     opcao = ""
@@ -48,6 +50,8 @@ def menu_tarefas():
             remover_tarefa()
         elif opcao == "5":
             editar_tarefa()
+        elif opcao != "0":
+            print("Opção inválida!")
 
 def menu_flashcards():
     opcao = ""
@@ -73,6 +77,8 @@ def menu_flashcards():
             remover_flashcard()
         elif opcao == "5":
             editar_flashcard()
+        elif opcao != "0":
+            print("Opção inválida!")
 
 def menu_estudos():
     opcao = ""
@@ -96,6 +102,8 @@ def menu_estudos():
             menu_flashcards()
         elif opcao == "4":
             estatisticas()
+        elif opcao != "0":
+            print("Opção inválida!")
 
 def menu_projetos():
     opcao = ""

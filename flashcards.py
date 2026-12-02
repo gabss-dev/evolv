@@ -20,6 +20,9 @@ def cadastrar_flashcard():
         return
     pergunta = input("Digite a pergunta: ")
     resposta = input("Digite a resposta: ")
+    if pergunta.strip() == "" or resposta.strip() == "":
+        print("Preencha todos os campos!")
+        return
     flashcard = {
         "materia": materia,
         "pergunta": pergunta,
@@ -83,6 +86,9 @@ def editar_flashcard():
     flashcard = flashcards[numero - 1]
     pergunta = input("Nova pergunta: ")
     resposta = input("Nova resposta: ")
+    if pergunta.strip() == "" or resposta.strip() == "":
+            print("Preencha todos os campos!")
+            return
     flashcard["pergunta"] = pergunta
     flashcard["resposta"] = resposta
     salvar_flashcards()

@@ -138,8 +138,13 @@ def filtrar_projetos():
     else:
         print("Opção inválida!")
         return
+    encontrado = False
     for projeto in projetos:
+        if encontrado == False:
+            print("Nenhum projeto encontrado com esse status.")
         if projeto["status"] == status:
             print("Nome:", projeto["nome"])
+            print("Progresso:", projeto["progresso"], "%")
+            encontrado = True
 
 projetos = carregar_projetos()

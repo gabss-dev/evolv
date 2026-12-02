@@ -40,12 +40,18 @@ def listar_materias():
             print(materia)
 
 def remover_materia():
+    from flashcards import flashcards
     materia = input("Qual matéria deseja remover? ")
     if materia in materias:
         for tarefa in tarefas:
             if tarefa["materia"] == materia:
-                print("Não é possível remover uma matéria que possui tarefas cadastradas.")
+                print("Essa matéria possui tarefas vinculadas.")
                 return
+        for flashcard in flashcards:
+            if flashcard["materia"] == materia:
+                print("Essa matéria possui flashcards vinculados.")
+                return
+
         materias.remove(materia)
         salvar_materias()
         print("Matéria removida com sucesso.")
