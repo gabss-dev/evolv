@@ -73,4 +73,73 @@ def listar_projetos():
 def salvar_projetos():
     with open("projetos.json", "w", encoding="utf-8") as arquivo:
         json.dump(projetos, arquivo, ensure_ascii=False, indent=4)
+
+def editar_projeto():
+    if len(projetos) == 0:
+        print("Nenhum projeto cadastrado.")
+        return
+    for indice, projeto in enumerate(projetos, start=1):
+        print(indice, "-", projeto["nome"])
+    try:
+        numero = int(input("Qual projeto deseja editar? "))
+    except ValueError:
+        print("Digite um número válido!")
+        return
+    if numero < 1 or numero > len(projetos):
+        print("Projeto não encontrado.")
+        return
+
+    projeto = projetos[numero - 1]
+    nome = input("Novo nome: ")
+    descricao = input("Nova descrição: ")
+    tecnologia = input("Nova tecnologia: ")
+    if nome == "" or descricao == "" or tecnologia == "":
+        print("Preencha todos os campos!")
+        return
+    projeto["nome"] = nome
+    projeto["descricao"] = descricao
+    projeto["tecnologia"] = tecnologia
+    salvar_projetos()
+    print("Projeto editado com sucesso!")
+
+def remover_projeto():
+    if len(projetos) == 0:
+        print("Nenhum projeto cadastrado.")
+        return
+    for indice, projeto in enumerate(projetos, start=1):
+        print(indice, "-", projeto["nome"])
+    try:
+        numero = int(input("Qual projeto deseja remover? "))
+    except ValueError:
+        print("Digite um número válido!")
+        return
+    if numero < 1 or numero > len(projetos):
+        print("Projeto não encontrado.")
+        return
+    projetos.pop(numero - 1)
+    salvar_projetos()
+    print("Projeto removido com sucesso!")
+
+def filtrar_projetos():
+    print("""
+    FILTRAR PROJETOS
+
+    1 - Planejado
+    2 - Em andamento
+    3 - Concluído
+    """)
+    opcao = input("Escolha um status: ")
+    if opcao == "1":
+        status = "Planejado"
+    elif opcao == "2":
+        status = "Em andamento"
+    elif opcao == "3":
+        status = "Concluído"
+    else:
+        print("Opção inválida!")
+        return
+    for projeto in projetos:
+        if projeto["status"] == status:
+            print("Nome:", projeto["nome"])
+
 projetos = carregar_projetos()

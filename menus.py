@@ -2,6 +2,8 @@ from estudos import cadastrar_materia, listar_materias, remover_materia
 from estudos import cadastrar_tarefa, listar_tarefas, concluir_tarefa, remover_tarefa, editar_tarefa
 from flashcards import cadastrar_flashcard, listar_flashcards, revisar_flashcards, remover_flashcard, editar_flashcard
 from estudos import estatisticas
+from projetos import cadastrar_projeto, listar_projetos, atualizar_progresso, editar_projeto, remover_projeto, filtrar_projetos
+from diario import cadastrar_registro, listar_registros, buscar_registros, editar_registro, remover_registro
 
 def menu_materias():
     opcao = ""
@@ -94,3 +96,60 @@ def menu_estudos():
             menu_flashcards()
         elif opcao == "4":
             estatisticas()
+
+def menu_projetos():
+    opcao = ""
+    while opcao != "0":
+        print("""
+        EVOLV / DEVTRACK
+
+        1 - Cadastrar projeto
+        2 - Listar projetos
+        3 - Atualizar progresso
+        4 - Editar projeto
+        5 - Remover projeto
+        6 - Filtrar projetos
+        0 - Voltar
+        """)
+        opcao = input("Escolha uma opção: ")
+        if opcao == "1":
+            cadastrar_projeto()
+        elif opcao == "2":
+            listar_projetos()
+        elif opcao == "3":
+            atualizar_progresso()
+        elif opcao == "4":
+            editar_projeto()
+        elif opcao == "5":
+            remover_projeto()
+        elif opcao == "6":
+            filtrar_projetos()
+        elif opcao != "0":
+            print("Opção inválida!")
+
+def menu_diario():
+    opcao = ""
+    while opcao != "0":
+        print("""
+        EVOLV / LIFELOG
+
+        1 - Cadastrar registro
+        2 - Listar registros
+        3 - Buscar registros por data
+        4 - Editar registro
+        5 - Remover registro
+        0 - Voltar
+        """)
+        opcao = input("Escolha uma opção: ")
+        if opcao == "1":
+            cadastrar_registro()
+        elif opcao == "2":
+            listar_registros()
+        elif opcao == "3":
+            buscar_registros()
+        elif opcao == "4":
+            editar_registro()
+        elif opcao == "5":
+            remover_registro()
+        elif opcao != "0":
+            print("Opção inválida!")

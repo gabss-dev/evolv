@@ -1,4 +1,4 @@
-from menus import menu_estudos
+from menus import menu_estudos, menu_projetos, menu_diario
 
 opcao = ""
 while opcao != "0":
@@ -16,9 +16,9 @@ while opcao != "0":
     if opcao == "1":
         menu_estudos()
     elif opcao == "2":
-        print("Você selecionou Projetos")
+        menu_projetos()
     elif opcao == "3":
-        print("Você selecionou Diário")
+        menu_diario()
     elif opcao == "0":
         print("Você saiu do programa.")
     else:
