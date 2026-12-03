@@ -1,5 +1,7 @@
 from menus import menu_estudos, menu_projetos, menu_diario
+from database import criar_tabelas
 
+criar_tabelas()
 opcao = ""
 while opcao != "0":
     print("""
